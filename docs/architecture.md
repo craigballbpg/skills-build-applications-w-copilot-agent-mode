@@ -31,19 +31,19 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 Record your plan here before editing code.
 
 - Presentation tier decision:
-- Logic tier decision:
+- Logic tier decision: keep API routes thin and put validation and data operations in the service; return explicit 4xx errors for invalid input or missing references.
 - Data tier decision: enforce required fields in Mongoose schemas, and keep team memberships defaulting to an empty array. Preserve the existing idempotent seed behavior.
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Activity tracking approach: validate activity fields and existing user/team references, award one point per minute, and timestamp activities on creation.
+- Team management approach: require a name and mascot, validate supplied member IDs, and default omitted membership to an empty list.
+- Leaderboard approach: sum activity points per team and return descending totals with 1-based ranks.
+- Workout suggestions approach: prioritize the user's goal, then recent activity, explain each suggestion, and return 404 for an unknown email.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — 5/5 passing; before the schema fix, four required-field validation checks failed.
-- API command: `npm run test:api --prefix octofit-tracker/backend` — 4/4 still fail on existing logic-tier gaps: invalid-input routes return `501`, leaderboard is empty, and workout suggestions omit `reason`.
+- API command: `npm run test:api --prefix octofit-tracker/backend` — 4/4 passing.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend` — passing.
+- Backend build command: `npm run build --prefix octofit-tracker/backend` — passing after data- and logic-tier changes.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
