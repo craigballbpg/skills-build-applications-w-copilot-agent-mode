@@ -32,7 +32,7 @@ Record your plan here before editing code.
 
 - Presentation tier decision:
 - Logic tier decision:
-- Data tier decision:
+- Data tier decision: enforce required fields in Mongoose schemas, and keep team memberships defaulting to an empty array. Preserve the existing idempotent seed behavior.
 - Activity tracking approach:
 - Team management approach:
 - Leaderboard approach:
@@ -42,8 +42,8 @@ Record your plan here before editing code.
 
 Record the commands you run and what each failure means.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — 5/5 passing; before the schema fix, four required-field validation checks failed.
+- API command: `npm run test:api --prefix octofit-tracker/backend` — 4/4 still fail on existing logic-tier gaps: invalid-input routes return `501`, leaderboard is empty, and workout suggestions omit `reason`.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
+- Backend build command: `npm run build --prefix octofit-tracker/backend` — passing.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
