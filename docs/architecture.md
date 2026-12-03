@@ -30,7 +30,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
+- Presentation tier decision: reuse the shared API client and a small shared resource-state pattern so every capability page exposes accessible loading, error, empty, and data states.
 - Logic tier decision: keep API routes thin and put validation and data operations in the service; return explicit 4xx errors for invalid input or missing references.
 - Data tier decision: enforce required fields in Mongoose schemas, and keep team memberships defaulting to an empty array. Preserve the existing idempotent seed behavior.
 - Activity tracking approach: validate activity fields and existing user/team references, award one point per minute, and timestamp activities on creation.
@@ -44,6 +44,6 @@ Record the commands you run and what each failure means.
 
 - Data-tier command: `npm run test:data --prefix octofit-tracker/backend` — 5/5 passing; before the schema fix, four required-field validation checks failed.
 - API command: `npm run test:api --prefix octofit-tracker/backend` — 4/4 passing.
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
+- Frontend command: `npm test --prefix octofit-tracker/frontend` — 15/15 passing.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` — passing after data- and logic-tier changes.
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Frontend build command: `npm run build --prefix octofit-tracker/frontend` — passing.
